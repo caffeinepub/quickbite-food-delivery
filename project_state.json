@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "QuickBite Food Delivery web app - single HTML file with OTP phone login, 31-item menu across 6 categories, smart cart, loyalty discount system, order history, food ratings, INR pricing, PhonePe/Google Pay payment options, and yellow color theme",
+  "architectural_notes": [
+    "Single HTML file with embedded CSS and JavaScript, no external dependencies",
+    "localStorage used for user session, order count, and order history persistence",
+    "OTP login simulated with hardcoded code 123456 for demo purposes",
+    "Loyalty discount: 20% applied permanently after 3 completed orders"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-otp-phone-login-flow-a-phone-number-input-screen-with-country-code-selector-defaulting-to-91-followed-by-a-6-digit-otp-verification-screen-accept-123456-as-the-valid-otp-for-demo-purposes-on-successful-login-store-the-user-session-phone-number-in-localstorage-and-display-the-phone-number-in-the-app-header",
+      "title": "Implement OTP phone login flow: a phone number input screen with country code selector defaulting to +91, followed by a 6-digit OTP verification screen. Accept '123456' as the valid OTP for demo purposes. On successful login, store the user session (phone number) in localStorage and display the phone number in the app header.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-food-menu-with-exactly-31-items-across-6-categories-using-the-specified-names-prices-calorie-counts-and-unsplash-image-urls-categories-burgers-5-items-pizza-5-items-indian-food-5-items-chinese-4-items-desserts-4-items-drinks-8-items-use-the-exact-image-urls-prices-and-calorie-values-provided",
+      "title": "Build a food menu with exactly 31 items across 6 categories using the specified names, prices, calorie counts, and Unsplash image URLs. Categories: Burgers (5 items), Pizza (5 items), Indian Food (5 items), Chinese (4 items), Desserts (4 items), Drinks (8 items). Use the exact image URLs, prices, and calorie values provided.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-category-filter-tabs-at-the-top-of-the-menu-all-burgers-pizza-indian-chinese-desserts-drinks-clicking-a-tab-filters-the-displayed-food-cards-to-only-show-items-in-that-category-all-shows-every-item",
+      "title": "Implement category filter tabs at the top of the menu: All, Burgers, Pizza, Indian, Chinese, Desserts, Drinks. Clicking a tab filters the displayed food cards to only show items in that category. 'All' shows every item.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-cart-system-users-can-add-items-via-the-add-to-cart-button-on-food-cards-a-cart-sidebar-or-modal-shows-all-added-items-with-quantity-controls-item-subtotals-delivery-fee-of-2-99-waived-for-orders-above-30-and-total-a-floating-cart-button-in-the-corner-shows-the-current-item-count-badge",
+      "title": "Build a cart system: users can add items via the Add to Cart button on food cards. A cart sidebar or modal shows all added items with quantity controls (+/-), item subtotals, delivery fee of $2.99 (waived for orders above $30), and total. A floating cart button in the corner shows the current item count badge.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-loyalty-discount-system-track-completed-order-count-in-localstorage-after-completing-3-orders-automatically-apply-a-20-discount-to-all-future-orders-display-a-green-banner-loyalty-discount-applied-20-off-when-active-show-crossed-out-original-price-and-discounted-price-show-order-count-progress-e-g-2-3-orders-to-unlock-discount-until-the-discount-is-unlocked",
+      "title": "Implement a loyalty discount system: track completed order count in localStorage. After completing 3 orders, automatically apply a 20% discount to all future orders. Display a green banner 'LOYALTY DISCOUNT APPLIED! 20% OFF' when active. Show crossed-out original price and discounted price. Show order count progress (e.g., '2/3 orders to unlock discount') until the discount is unlocked.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-checkout-flow-a-multi-step-checkout-screen-showing-1-address-input-text-field-2-payment-method-selection-cash-on-delivery-and-card-options-ui-only-no-real-payment-3-order-summary-with-all-items-applied-discount-if-eligible-delivery-fee-and-final-total-and-4-an-order-confirmation-screen-showing-a-generated-order-id-placing-the-order-increments-the-order-counter-in-localstorage",
+      "title": "Build a checkout flow: a multi-step checkout screen showing (1) address input text field, (2) payment method selection (Cash on Delivery and Card options — UI only, no real payment), (3) order summary with all items, applied discount if eligible, delivery fee, and final total, and (4) an order confirmation screen showing a generated order ID. Placing the order increments the order counter in localStorage.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-order-history-page-accessible-from-the-header-or-navigation-it-should-list-all-past-orders-with-their-order-id-date-time-items-ordered-and-total-amount-paid",
+      "title": "Implement an Order History page accessible from the header or navigation. It should list all past orders with their order ID, date/time, items ordered, and total amount paid.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-zomato-swiggy-doordash-inspired-visual-design-using-the-specified-color-scheme-primary-ff4500-red-orange-secondary-ff8c00-dark-orange-accent-ffd700-gold-background-fff8f0-warm-white-white-cards-with-subtle-shadows-use-a-red-orange-gradient-header-with-the-quickbite-logo-and-cart-icon-the-design-must-be-mobile-first-and-fully-responsive-use-gradients-smooth-animations-and-modern-shadows-throughout-for-a-professional-appetizing-feel",
+      "title": "Apply a Zomato/Swiggy/DoorDash-inspired visual design using the specified color scheme: primary #FF4500 (red-orange), secondary #FF8C00 (dark orange), accent #FFD700 (gold), background #FFF8F0 (warm white), white cards with subtle shadows. Use a red/orange gradient header with the QuickBite logo and cart icon. The design must be mobile-first and fully responsive. Use gradients, smooth animations, and modern shadows throughout for a professional, appetizing feel.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-star-rating-feature-to-each-food-item-card-display-a-row-of-5-clickable-stars-on-each-foodcard-allow-logged-in-users-to-rate-any-item-1-5-stars-persist-each-item-s-average-rating-and-rating-count-in-localstorage-show-the-average-star-rating-and-total-rating-count-below-the-item-name-on-the-card-newly-rated-items-should-update-the-displayed-average-immediately",
+      "title": "Add a star rating feature to each food item card. Display a row of 5 clickable stars on each FoodCard. Allow logged-in users to rate any item (1–5 stars). Persist each item's average rating and rating count in localStorage. Show the average star rating and total rating count below the item name on the card. Newly rated items should update the displayed average immediately.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-convert-all-food-item-prices-in-menuitems-ts-from-usd-to-indian-rupees-inr-update-all-price-values-to-realistic-inr-equivalents-e-g-a-5-item-becomes-199-299-range-replace-all-currency-symbols-throughout-the-ui-foodcard-cartsidebar-checkoutpage-orderconfirmationpage-orderhistorypage-with-update-the-delivery-fee-from-2-99-to-49-and-the-free-delivery-threshold-from-30-to-499",
+      "title": "Convert all food item prices in menuItems.ts from USD to Indian Rupees (INR). Update all price values to realistic INR equivalents (e.g., a $5 item becomes ₹199–₹299 range). Replace all '$' currency symbols throughout the UI (FoodCard, CartSidebar, CheckoutPage, OrderConfirmationPage, OrderHistoryPage) with '₹'. Update the delivery fee from $2.99 to ₹49 and the free-delivery threshold from $30 to ₹499.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-phonepe-and-google-pay-as-payment-method-options-in-the-checkout-flow-on-checkoutpage-the-payment-selection-step-currently-shows-cash-on-delivery-and-card-add-phonepe-and-google-pay-as-additional-selectable-options-with-their-respective-brand-logos-icons-use-svg-inline-icons-or-emoji-based-placeholders-these-are-ui-only-no-real-payment-processing-display-the-selected-payment-method-on-the-order-confirmation-screen",
+      "title": "Add PhonePe and Google Pay as payment method options in the checkout flow on CheckoutPage. The payment selection step currently shows 'Cash on Delivery' and 'Card'. Add 'PhonePe' and 'Google Pay' as additional selectable options with their respective brand logos/icons (use SVG inline icons or emoji-based placeholders). These are UI-only — no real payment processing. Display the selected payment method on the order confirmation screen.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-retheme-the-entire-quickbite-app-to-a-yellow-color-scheme-replace-the-current-red-orange-primary-ff4500-with-a-vibrant-yellow-ffc300-or-ffd700-update-the-header-gradient-to-yellow-tones-change-active-tab-indicators-buttons-badges-and-accent-elements-to-yellow-ensure-text-on-yellow-backgrounds-uses-dark-color-e-g-1a1a1a-or-333-for-readability-update-tailwind-config-js-brand-color-tokens-and-frontend-src-index-css-css-custom-properties-accordingly-maintain-the-overall-zomato-swiggy-inspired-layout-but-with-the-new-yellow-palette",
+      "title": "Retheme the entire QuickBite app to a yellow color scheme. Replace the current red-orange primary (#FF4500) with a vibrant yellow (#FFC300 or #FFD700), update the header gradient to yellow tones, change active tab indicators, buttons, badges, and accent elements to yellow. Ensure text on yellow backgrounds uses dark color (e.g., #1A1A1A or #333) for readability. Update tailwind.config.js brand color tokens and frontend/src/index.css CSS custom properties accordingly. Maintain the overall Zomato/Swiggy-inspired layout but with the new yellow palette.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add food item rating option (star ratings) for menu items",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Change all food prices from USD to Indian Rupees (INR/₹)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add PhonePe and Google Pay as payment options in checkout flow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Change app color theme to yellow",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "QuickBite",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
