@@ -1,178 +1,24 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add star ratings, INR pricing, PhonePe/Google Pay, and yellow theme",
+  "title": "Add search bar to the food menu",
   "requirements": [
     {
-      "id": "REQ-9",
-      "summary": "Add interactive star rating feature to food item cards with localStorage persistence",
+      "id": "REQ-13",
+      "summary": "Add a real-time search bar to MenuPage that filters food items by name, working in tandem with category tabs",
       "acceptanceCriteria": [
-        "Each food card displays a 5-star interactive rating row",
-        "Users can click a star to submit a rating (1–5)",
-        "The average rating and count (e.g., ★ 4.2 (18)) are displayed on the card",
-        "Ratings persist across page reloads via localStorage",
-        "Rating updates are reflected immediately without a page refresh"
+        "A search input field is visible on the MenuPage above or below the category filter tabs.",
+        "Typing any text filters food cards in real time to only show items whose name contains the typed string (case-insensitive).",
+        "Clearing the search field restores all items for the currently active category tab.",
+        "The search and category filter work together: searching while a category tab is active filters only within that category.",
+        "Search bar is styled consistently with the existing yellow theme (brand-primary colors, rounded input, matching typography).",
+        "Search bar is fully responsive on mobile and desktop."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/hooks/useRatings.ts",
-          "operation": "create",
-          "description": "Create a custom hook to manage food item ratings stored in localStorage. Provide functions to get average rating and count for an item, submit a new rating, and return computed rating data. Store ratings keyed by item ID with arrays of individual rating values."
-        },
-        {
-          "path": "frontend/src/components/StarRating.tsx",
-          "operation": "create",
-          "description": "Create a reusable StarRating component that displays 5 clickable stars. Accept props for current rating value, total count, item ID, and whether it's interactive. Handle star click events to submit ratings. Display the average rating and count below the stars (e.g., '★ 4.2 (18)')."
-        },
-        {
-          "path": "frontend/src/components/FoodCard.tsx",
+          "path": "frontend/src/pages/MenuPage.tsx",
           "operation": "modify",
-          "description": "Integrate the StarRating component into each FoodCard below the item name and above the description. Pass the item ID and wire up the useRatings hook to enable rating submission and display the current average."
-        },
-        {
-          "path": "frontend/src/data/menuItems.ts",
-          "operation": "modify",
-          "description": "Add optional rating-related fields to the MenuItem type if needed for initial data structure (ratings will be stored separately in localStorage via useRatings hook)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "summary": "Convert all pricing from USD to INR with ₹ symbol throughout the UI",
-      "acceptanceCriteria": [
-        "All menu item prices are displayed with ₹ symbol",
-        "No '$' symbol appears anywhere in the UI",
-        "Delivery fee is shown as ₹49",
-        "Free delivery threshold is ₹499",
-        "Cart subtotals, totals, and order history amounts all use ₹"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/data/menuItems.ts",
-          "operation": "modify",
-          "description": "Update all price values in the menuItems array from USD to INR equivalents (e.g., $5 becomes ₹199–₹299 range). Ensure realistic INR pricing for Indian market across all menu items in all categories."
-        },
-        {
-          "path": "frontend/src/components/FoodCard.tsx",
-          "operation": "modify",
-          "description": "Replace the '$' currency symbol with '₹' in the price display. Update the price formatting to show INR amounts."
-        },
-        {
-          "path": "frontend/src/components/CartSidebar.tsx",
-          "operation": "modify",
-          "description": "Replace all '$' symbols with '₹' in subtotal, delivery fee, discount, and total displays. Update delivery fee constant from $2.99 to ₹49 and free delivery threshold from $30 to ₹499."
-        },
-        {
-          "path": "frontend/src/pages/CheckoutPage.tsx",
-          "operation": "modify",
-          "description": "Replace '$' with '₹' in all price displays including subtotal, delivery fee, discount, and total amount. Update delivery fee and threshold constants to INR values (₹49 and ₹499)."
-        },
-        {
-          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
-          "operation": "modify",
-          "description": "Replace '$' with '₹' in the order summary display including item prices and order total."
-        },
-        {
-          "path": "frontend/src/pages/OrderHistoryPage.tsx",
-          "operation": "modify",
-          "description": "Replace '$' with '₹' in the order history list showing past order totals."
-        },
-        {
-          "path": "frontend/src/hooks/useCart.ts",
-          "operation": "modify",
-          "description": "Update delivery fee constant from 2.99 to 49 and free delivery threshold from 30 to 499 in the cart calculations logic."
-        }
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "summary": "Add PhonePe and Google Pay as UI-only payment options in checkout",
-      "acceptanceCriteria": [
-        "PhonePe and Google Pay appear as selectable payment options in the checkout payment step",
-        "Each option has a recognizable icon/logo",
-        "Only one payment method can be selected at a time",
-        "Selected payment method is shown on the order confirmation screen",
-        "No real payment processing occurs"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/CheckoutPage.tsx",
-          "operation": "modify",
-          "description": "Add 'PhonePe' and 'Google Pay' as additional selectable payment method options alongside existing 'Cash on Delivery' and 'Card' options. Include inline SVG icons or emoji placeholders for each payment method. Update the payment method state and selection UI to support the new options. Ensure only one payment method is selected at a time."
-        },
-        {
-          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
-          "operation": "modify",
-          "description": "Display the selected payment method (including PhonePe or Google Pay if chosen) on the order confirmation screen. Update the order data structure passed to this page to include the payment method."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Update the order placement flow to capture and pass the selected payment method (including PhonePe and Google Pay) from CheckoutPage to OrderConfirmationPage and order history storage."
-        },
-        {
-          "path": "frontend/src/hooks/useOrderHistory.ts",
-          "operation": "modify",
-          "description": "Update the order data structure stored in localStorage to include the payment method field, ensuring PhonePe and Google Pay selections are persisted."
-        }
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "summary": "Retheme entire app from red-orange to yellow color scheme",
-      "acceptanceCriteria": [
-        "App header uses a yellow gradient instead of red-orange",
-        "Primary buttons, active tabs, and badges are yellow",
-        "Text on yellow backgrounds is dark and legible",
-        "Tailwind config and CSS custom properties are updated to yellow tokens",
-        "No red-orange primary color remains visible in the UI",
-        "The design remains mobile-first and visually consistent"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/tailwind.config.js",
-          "operation": "modify",
-          "description": "Replace the current red-orange primary color (#FF4500) with vibrant yellow (#FFC300 or #FFD700) in the theme configuration. Update all brand color tokens including gradients, accent colors, and active states to yellow tones. Ensure dark text colors (#1A1A1A or #333) are used for contrast on yellow backgrounds."
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Update CSS custom properties for primary colors from red-orange to yellow (#FFC300 or #FFD700). Update gradient definitions to use yellow tones. Ensure text color variables on yellow backgrounds use dark values for readability. Update any hardcoded color values in utility classes."
-        },
-        {
-          "path": "frontend/src/components/Header.tsx",
-          "operation": "modify",
-          "description": "Update the header gradient background from red-orange to yellow tones. Ensure the QuickBite logo and text remain legible against the new yellow background."
-        },
-        {
-          "path": "frontend/src/components/CategoryTabs.tsx",
-          "operation": "modify",
-          "description": "Update active tab indicator colors from red-orange to yellow. Ensure the active state styling uses the new yellow theme colors."
-        },
-        {
-          "path": "frontend/src/components/FoodCard.tsx",
-          "operation": "modify",
-          "description": "Update button colors, badges, and accent elements from red-orange to yellow. Ensure text on yellow elements is dark and legible."
-        },
-        {
-          "path": "frontend/src/components/CartSidebar.tsx",
-          "operation": "modify",
-          "description": "Update checkout button, badges, and accent colors from red-orange to yellow. Ensure the loyalty banner and progress indicators use yellow theming."
-        },
-        {
-          "path": "frontend/src/components/LoyaltyBanner.tsx",
-          "operation": "modify",
-          "description": "Update banner background and accent colors from red-orange to yellow theme."
-        },
-        {
-          "path": "frontend/src/pages/CheckoutPage.tsx",
-          "operation": "modify",
-          "description": "Update button colors and active states from red-orange to yellow. Ensure form elements and selections use the new yellow theme."
-        },
-        {
-          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
-          "operation": "modify",
-          "description": "Update button colors and accent elements from red-orange to yellow theme."
+          "description": "Add a search input field above or below the CategoryTabs component. Introduce local state (searchQuery) to track the typed text. Filter the displayed food items by combining the active category filter with a case-insensitive substring match on item names. Ensure the search input is styled using brand-primary (yellow) theme colors, rounded borders, and consistent typography. Make the input fully responsive on mobile and desktop. Clear the search input when the user deletes all text, restoring the full category list."
         }
       ]
     }

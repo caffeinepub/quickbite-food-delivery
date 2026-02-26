@@ -2,13 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-a-star-rating-feature-to-each-food-item-card-display-a-row-of-5-clickable-stars-on-each-foodcard-allow-logged-in-users-to-rate-any-item-1-5-stars-persist-each-item-s-average-rating-and-rating-count-in-localstorage-show-the-average-star-rating-and-total-rating-count-below-the-item-name-on-the-card-newly-rated-items-should-update-the-displayed-average-immediately",
-      "featureTitle": "Add a star rating feature to each food item card. Display a row of 5 clickable stars on each FoodCard. Allow logged-in users to rate any item (1–5 stars). Persist each item's average rating and rating count in localStorage. Show the average star rating and total rating count below the item name on the card. Newly rated items should update the displayed average immediately.",
+      "featureId": "feature-add-a-visible-search-bar-to-the-menu-page-menupage-tsx-that-allows-users-to-filter-food-items-by-name-in-real-time-the-search-input-should-appear-prominently-above-or-below-the-category-tabs-and-typing-in-it-should-instantly-filter-the-displayed-food-cards-to-only-show-items-whose-names-contain-the-typed-text-case-insensitive-clearing-the-search-input-should-restore-the-full-list-for-the-currently-selected-category",
+      "featureTitle": "Add a visible search bar to the menu page (MenuPage.tsx) that allows users to filter food items by name in real time. The search input should appear prominently above or below the category tabs, and typing in it should instantly filter the displayed food cards to only show items whose names contain the typed text (case-insensitive). Clearing the search input should restore the full list for the currently selected category.",
       "files": [
-        "frontend/src/components/FoodCard.tsx",
-        "frontend/src/components/StarRating.tsx",
-        "frontend/src/data/menuItems.ts",
-        "frontend/src/hooks/useRatings.ts"
+        "frontend/src/pages/MenuPage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -18,77 +15,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-9"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-convert-all-food-item-prices-in-menuitems-ts-from-usd-to-indian-rupees-inr-update-all-price-values-to-realistic-inr-equivalents-e-g-a-5-item-becomes-199-299-range-replace-all-currency-symbols-throughout-the-ui-foodcard-cartsidebar-checkoutpage-orderconfirmationpage-orderhistorypage-with-update-the-delivery-fee-from-2-99-to-49-and-the-free-delivery-threshold-from-30-to-499",
-      "featureTitle": "Convert all food item prices in menuItems.ts from USD to Indian Rupees (INR). Update all price values to realistic INR equivalents (e.g., a $5 item becomes ₹199–₹299 range). Replace all '$' currency symbols throughout the UI (FoodCard, CartSidebar, CheckoutPage, OrderConfirmationPage, OrderHistoryPage) with '₹'. Update the delivery fee from $2.99 to ₹49 and the free-delivery threshold from $30 to ₹499.",
-      "files": [
-        "frontend/src/components/CartSidebar.tsx",
-        "frontend/src/components/FoodCard.tsx",
-        "frontend/src/data/menuItems.ts",
-        "frontend/src/hooks/useCart.ts",
-        "frontend/src/pages/CheckoutPage.tsx",
-        "frontend/src/pages/OrderConfirmationPage.tsx",
-        "frontend/src/pages/OrderHistoryPage.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-10"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-phonepe-and-google-pay-as-payment-method-options-in-the-checkout-flow-on-checkoutpage-the-payment-selection-step-currently-shows-cash-on-delivery-and-card-add-phonepe-and-google-pay-as-additional-selectable-options-with-their-respective-brand-logos-icons-use-svg-inline-icons-or-emoji-based-placeholders-these-are-ui-only-no-real-payment-processing-display-the-selected-payment-method-on-the-order-confirmation-screen",
-      "featureTitle": "Add PhonePe and Google Pay as payment method options in the checkout flow on CheckoutPage. The payment selection step currently shows 'Cash on Delivery' and 'Card'. Add 'PhonePe' and 'Google Pay' as additional selectable options with their respective brand logos/icons (use SVG inline icons or emoji-based placeholders). These are UI-only — no real payment processing. Display the selected payment method on the order confirmation screen.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/pages/CheckoutPage.tsx",
-        "frontend/src/pages/OrderConfirmationPage.tsx"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-11"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-retheme-the-entire-quickbite-app-to-a-yellow-color-scheme-replace-the-current-red-orange-primary-ff4500-with-a-vibrant-yellow-ffc300-or-ffd700-update-the-header-gradient-to-yellow-tones-change-active-tab-indicators-buttons-badges-and-accent-elements-to-yellow-ensure-text-on-yellow-backgrounds-uses-dark-color-e-g-1a1a1a-or-333-for-readability-update-tailwind-config-js-brand-color-tokens-and-frontend-src-index-css-css-custom-properties-accordingly-maintain-the-overall-zomato-swiggy-inspired-layout-but-with-the-new-yellow-palette",
-      "featureTitle": "Retheme the entire QuickBite app to a yellow color scheme. Replace the current red-orange primary (#FF4500) with a vibrant yellow (#FFC300 or #FFD700), update the header gradient to yellow tones, change active tab indicators, buttons, badges, and accent elements to yellow. Ensure text on yellow backgrounds uses dark color (e.g., #1A1A1A or #333) for readability. Update tailwind.config.js brand color tokens and frontend/src/index.css CSS custom properties accordingly. Maintain the overall Zomato/Swiggy-inspired layout but with the new yellow palette.",
-      "files": [
-        "frontend/src/components/CartSidebar.tsx",
-        "frontend/src/components/CategoryTabs.tsx",
-        "frontend/src/components/FoodCard.tsx",
-        "frontend/src/components/Header.tsx",
-        "frontend/src/components/LoyaltyBanner.tsx",
-        "frontend/src/index.css",
-        "frontend/src/pages/CheckoutPage.tsx",
-        "frontend/src/pages/OrderConfirmationPage.tsx",
-        "frontend/tailwind.config.js"
-      ],
-      "components": [
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-12"
+        "REQ-13"
       ],
       "confidence": "high"
     }

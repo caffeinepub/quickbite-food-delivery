@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { Category, MENU_ITEMS } from '../data/menuItems';
 import { MenuItem } from '../data/menuItems';
 import { CategoryTabs } from '../components/CategoryTabs';
@@ -18,7 +18,8 @@ export function MenuPage({ onAddItem, onIncreaseItem, onDecreaseItem, getItemQua
 
   const filteredItems = MENU_ITEMS.filter(item => {
     const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    const matchesSearch =
+      item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
@@ -30,14 +31,23 @@ export function MenuPage({ onAddItem, onIncreaseItem, onDecreaseItem, getItemQua
       <main className="max-w-6xl mx-auto px-4 py-6">
         {/* Search bar */}
         <div className="relative mb-6">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           <input
             type="text"
             placeholder="Search for food..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full bg-white border border-gray-200 rounded-2xl pl-11 pr-4 py-3 text-sm font-semibold text-gray-900 focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-orange-100 shadow-card transition-all"
+            className="w-full bg-white border border-gray-200 rounded-2xl pl-11 pr-10 py-3 text-sm font-semibold text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-yellow-100 shadow-card transition-all"
           />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              aria-label="Clear search"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         {/* Section title */}
@@ -55,7 +65,19 @@ export function MenuPage({ onAddItem, onIncreaseItem, onDecreaseItem, getItemQua
           <div className="text-center py-16">
             <div className="text-5xl mb-4">🔍</div>
             <h3 className="font-heading font-bold text-gray-700 text-xl mb-2">No items found</h3>
-            <p className="text-gray-500 text-sm">Try a different search or category</p>
+            <p className="text-gray-500 text-sm">
+              {searchQuery
+                ? `No results for "${searchQuery}" — try a different keyword`
+                : 'Try a different category'}
+            </p>
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="mt-4 px-5 py-2 bg-brand-primary text-gray-900 font-semibold rounded-full text-sm hover:bg-brand-dark hover:text-white transition-colors"
+              >
+                Clear Search
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

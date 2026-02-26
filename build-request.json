@@ -1,101 +1,41 @@
 {
   "kind": "build_request",
-  "title": "Add star ratings, INR pricing, PhonePe/Google Pay, and yellow theme",
+  "title": "Add search bar to the food menu",
   "projectName": "QuickBite",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-9",
-      "text": "Add a star rating feature to each food item card. Display a row of 5 clickable stars on each FoodCard. Allow logged-in users to rate any item (1–5 stars). Persist each item's average rating and rating count in localStorage. Show the average star rating and total rating count below the item name on the card. Newly rated items should update the displayed average immediately.",
+      "id": "REQ-13",
+      "text": "Add a visible search bar to the menu page (MenuPage.tsx) that allows users to filter food items by name in real time. The search input should appear prominently above or below the category tabs, and typing in it should instantly filter the displayed food cards to only show items whose names contain the typed text (case-insensitive). Clearing the search input should restore the full list for the currently selected category.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-latest"
         ],
         "quotes": [
-          "give a rateing option"
+          "isee aap ki form m doo abb"
         ]
       },
       "acceptanceCriteria": [
-        "Each food card displays a 5-star interactive rating row",
-        "Users can click a star to submit a rating (1–5)",
-        "The average rating and count (e.g., ★ 4.2 (18)) are displayed on the card",
-        "Ratings persist across page reloads via localStorage",
-        "Rating updates are reflected immediately without a page refresh"
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "text": "Convert all food item prices in menuItems.ts from USD to Indian Rupees (INR). Update all price values to realistic INR equivalents (e.g., a $5 item becomes ₹199–₹299 range). Replace all '$' currency symbols throughout the UI (FoodCard, CartSidebar, CheckoutPage, OrderConfirmationPage, OrderHistoryPage) with '₹'. Update the delivery fee from $2.99 to ₹49 and the free-delivery threshold from $30 to ₹499.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-4"
-        ],
-        "quotes": [
-          "food rate should be in indian rupees"
-        ]
-      },
-      "acceptanceCriteria": [
-        "All menu item prices are displayed with ₹ symbol",
-        "No '$' symbol appears anywhere in the UI",
-        "Delivery fee is shown as ₹49",
-        "Free delivery threshold is ₹499",
-        "Cart subtotals, totals, and order history amounts all use ₹"
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "text": "Add PhonePe and Google Pay as payment method options in the checkout flow on CheckoutPage. The payment selection step currently shows 'Cash on Delivery' and 'Card'. Add 'PhonePe' and 'Google Pay' as additional selectable options with their respective brand logos/icons (use SVG inline icons or emoji-based placeholders). These are UI-only — no real payment processing. Display the selected payment method on the order confirmation screen.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-4"
-        ],
-        "quotes": [
-          "add some payment optionn like phone pay and google pay"
-        ]
-      },
-      "acceptanceCriteria": [
-        "PhonePe and Google Pay appear as selectable payment options in the checkout payment step",
-        "Each option has a recognizable icon/logo",
-        "Only one payment method can be selected at a time",
-        "Selected payment method is shown on the order confirmation screen",
-        "No real payment processing occurs"
-      ]
-    },
-    {
-      "id": "REQ-12",
-      "text": "Retheme the entire QuickBite app to a yellow color scheme. Replace the current red-orange primary (#FF4500) with a vibrant yellow (#FFC300 or #FFD700), update the header gradient to yellow tones, change active tab indicators, buttons, badges, and accent elements to yellow. Ensure text on yellow backgrounds uses dark color (e.g., #1A1A1A or #333) for readability. Update tailwind.config.js brand color tokens and frontend/src/index.css CSS custom properties accordingly. Maintain the overall Zomato/Swiggy-inspired layout but with the new yellow palette.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-4"
-        ],
-        "quotes": [
-          "change the color itno yellow"
-        ]
-      },
-      "acceptanceCriteria": [
-        "App header uses a yellow gradient instead of red-orange",
-        "Primary buttons, active tabs, and badges are yellow",
-        "Text on yellow backgrounds is dark and legible",
-        "Tailwind config and CSS custom properties are updated to yellow tokens",
-        "No red-orange primary color remains visible in the UI",
-        "The design remains mobile-first and visually consistent"
+        "A search input field is visible on the MenuPage above or below the category filter tabs.",
+        "Typing any text filters food cards in real time to only show items whose name contains the typed string (case-insensitive).",
+        "Clearing the search field restores all items for the currently active category tab.",
+        "The search and category filter work together: searching while a category tab is active filters only within that category.",
+        "Search bar is styled consistently with the existing yellow theme (brand-primary colors, rounded input, matching typography).",
+        "Search bar is fully responsive on mobile and desktop."
       ]
     }
   ],
   "constraints": [
-    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
-    "Payment options (PhonePe, Google Pay) must be UI-only with no real payment integration",
-    "Ratings must be stored in localStorage only — no backend changes required"
+    "Do not modify any files listed in frontend.immutablePaths.",
+    "Maintain the existing yellow color theme and overall layout.",
+    "No backend changes required; search is purely client-side."
   ],
   "nonGoals": [
-    "Real payment gateway integration for PhonePe or Google Pay",
-    "Server-side or backend storage of food ratings",
-    "Adding new menu items or changing existing item names/descriptions",
-    "Real-time rating sync across devices"
+    "Server-side or backend search indexing.",
+    "Search across order history or other pages.",
+    "Fuzzy/phonetic matching — plain substring match is sufficient.",
+    "Adding a new page or route for search results."
   ],
   "imageRequirements": {
     "required": [],

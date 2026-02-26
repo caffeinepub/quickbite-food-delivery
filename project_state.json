@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
+  "projectStateVersion": 7,
   "summary": "QuickBite Food Delivery web app - single HTML file with OTP phone login, 31-item menu across 6 categories, smart cart, loyalty discount system, order history, food ratings, INR pricing, PhonePe/Google Pay payment options, and yellow color theme",
   "architectural_notes": [
     "Single HTML file with embedded CSS and JavaScript, no external dependencies",
@@ -104,6 +104,14 @@
       "title": "Retheme the entire QuickBite app to a yellow color scheme. Replace the current red-orange primary (#FF4500) with a vibrant yellow (#FFC300 or #FFD700), update the header gradient to yellow tones, change active tab indicators, buttons, badges, and accent elements to yellow. Ensure text on yellow backgrounds uses dark color (e.g., #1A1A1A or #333) for readability. Update tailwind.config.js brand color tokens and frontend/src/index.css CSS custom properties accordingly. Maintain the overall Zomato/Swiggy-inspired layout but with the new yellow palette.",
       "reqIds": [
         "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-visible-search-bar-to-the-menu-page-menupage-tsx-that-allows-users-to-filter-food-items-by-name-in-real-time-the-search-input-should-appear-prominently-above-or-below-the-category-tabs-and-typing-in-it-should-instantly-filter-the-displayed-food-cards-to-only-show-items-whose-names-contain-the-typed-text-case-insensitive-clearing-the-search-input-should-restore-the-full-list-for-the-currently-selected-category",
+      "title": "Add a visible search bar to the menu page (MenuPage.tsx) that allows users to filter food items by name in real time. The search input should appear prominently above or below the category tabs, and typing in it should instantly filter the displayed food cards to only show items whose names contain the typed text (case-insensitive). Clearing the search input should restore the full list for the currently selected category.",
+      "reqIds": [
+        "REQ-13"
       ],
       "version": 1
     }

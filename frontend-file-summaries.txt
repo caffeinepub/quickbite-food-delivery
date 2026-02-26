@@ -14,7 +14,7 @@
   "frontend/src/components/CartSidebar.tsx": "Cart sidebar updated with yellow header gradient, ₹ symbol throughout all price displays, delivery fee ₹49, free delivery threshold ₹499, and yellow-themed buttons.",
   "frontend/src/pages/PhoneLoginPage.tsx": "Phone number login page with country code dropdown (default +91), phone input, validation, and submit to OTP flow.",
   "frontend/src/pages/OTPVerificationPage.tsx": "OTP verification page with 6 individual digit inputs, auto-advance, paste support, resend timer, and demo hint showing code 123456.",
-  "frontend/src/pages/MenuPage.tsx": "Main menu page with search bar, category tabs, and responsive grid of food cards filtered by category and search query.",
+  "frontend/src/pages/MenuPage.tsx": "Main menu page with a real-time search bar (with clear button) above category tabs, filtering food cards by name/description and active category simultaneously, styled with the yellow brand theme and fully responsive.",
   "frontend/src/pages/CheckoutPage.tsx": "Checkout page updated with 4 payment options (Cash on Delivery, Card, PhonePe with purple icon, Google Pay with colored SVG logo), ₹ symbol throughout, and yellow theme styling.",
   "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page updated with ₹ symbol for all prices, payment method display, and yellow-themed action buttons.",
   "frontend/src/pages/OrderHistoryPage.tsx": "Order history page updated with ₹ symbol for all prices, yellow-themed header and order cards, and Indian date formatting.",
