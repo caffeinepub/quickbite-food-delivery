@@ -1,5 +1,5 @@
 {
-  "frontend/src/index.css": "Global styles with QuickBite yellow-themed OKLCH color tokens, updated header/button gradients from red-orange to yellow (#F59E0B → #FFD700), OTP input focus styles updated to yellow, and all keyframe animations preserved.",
+  "frontend/src/index.css": "Global styles with all existing yellow-theme OKLCH tokens and keyframes, plus new animation keyframes for the congratulations pop/ring/ray/check effects, slide-up tracker modal, and ping-slow pulse for the live stage indicator.",
   "frontend/tailwind.config.js": "Tailwind config with yellow brand colors replacing red-orange (brand.primary: #FFC300, brand.dark: #1A1A1A), updated shadow colors to yellow tones, and yellow gradient background images.",
   "frontend/src/data/menuItems.ts": "Complete menu data with all 31 food items updated to realistic INR pricing (e.g., Butter Chicken ₹349, Biryani ₹299, Burgers ₹199–₹399, Drinks ₹59–₹159).",
   "frontend/src/hooks/useAuth.ts": "Authentication hook managing phone number login state with localStorage persistence, login/logout functions, and session check on mount.",
@@ -16,9 +16,11 @@
   "frontend/src/pages/OTPVerificationPage.tsx": "OTP verification page with 6 individual digit inputs, auto-advance, paste support, resend timer, and demo hint showing code 123456.",
   "frontend/src/pages/MenuPage.tsx": "Main menu page with a real-time search bar (with clear button) above category tabs, filtering food cards by name/description and active category simultaneously, styled with the yellow brand theme and fully responsive.",
   "frontend/src/pages/CheckoutPage.tsx": "Checkout page updated with 4 payment options (Cash on Delivery, Card, PhonePe with purple icon, Google Pay with colored SVG logo), ₹ symbol throughout, and yellow theme styling.",
-  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page updated with ₹ symbol for all prices, payment method display, and yellow-themed action buttons.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page that now triggers the CongratulationsAnimation overlay on mount, shows a prominent \"Track My Order\" button that opens the OrderTracker modal, and retains all existing order details, items summary, and navigation buttons.",
   "frontend/src/pages/OrderHistoryPage.tsx": "Order history page updated with ₹ symbol for all prices, yellow-themed header and order cards, and Indian date formatting.",
   "frontend/src/App.tsx": "Main app component with floating cart button updated to yellow theme and ₹ symbol, footer heart icon updated to yellow, all other logic unchanged.",
   "frontend/src/hooks/useRatings.ts": "New custom hook managing food item star ratings stored in localStorage, providing submitRating and getRatingData functions keyed by item ID.",
-  "frontend/src/components/StarRating.tsx": "New reusable 5-star interactive rating component with hover effects, click-to-rate functionality, and display of average rating and count below the stars."
+  "frontend/src/components/StarRating.tsx": "New reusable 5-star interactive rating component with hover effects, click-to-rate functionality, and display of average rating and count below the stars.",
+  "frontend/src/components/CongratulationsAnimation.tsx": "Full-screen overlay component that shows a celebratory animation with falling emoji particles and an animated pop-in card (checkmark burst, rays) when an order is placed; auto-dismisses after ~2.8 seconds via phase transitions and calls onDone when complete.",
+  "frontend/src/components/OrderTracker.tsx": "Modal bottom-sheet component displaying a 4-stage order tracking stepper (Order Placed → Preparing → Out for Delivery → Delivered) with auto-advancing stages via timers, live status badges, animated progress line, and action buttons to go home or close the tracker."
 }

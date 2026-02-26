@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 7,
+  "projectStateVersion": 9,
   "summary": "QuickBite Food Delivery web app - single HTML file with OTP phone login, 31-item menu across 6 categories, smart cart, loyalty discount system, order history, food ratings, INR pricing, PhonePe/Google Pay payment options, and yellow color theme",
   "architectural_notes": [
     "Single HTML file with embedded CSS and JavaScript, no external dependencies",
@@ -114,6 +114,22 @@
         "REQ-13"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-on-the-orderconfirmationpage-display-a-full-screen-or-overlay-congratulations-animation-immediately-after-an-order-is-placed-the-animation-should-be-eye-catching-and-fast-e-g-confetti-burst-checkmark-pop-or-celebratory-emoji-shower-and-auto-dismiss-or-fade-out-within-2-3-seconds-revealing-the-order-confirmation-details-beneath",
+      "title": "On the OrderConfirmationPage, display a full-screen or overlay congratulations animation immediately after an order is placed. The animation should be eye-catching and fast (e.g., confetti burst, checkmark pop, or celebratory emoji shower) and auto-dismiss or fade out within 2–3 seconds, revealing the order confirmation details beneath.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-track-my-order-button-option-on-the-orderconfirmationpage-when-tapped-it-should-display-a-simulated-order-tracking-ui-showing-the-current-order-status-progressing-through-stages-order-placed-preparing-out-for-delivery-delivered-use-a-visual-stepper-or-timeline-to-indicate-the-current-stage-this-is-ui-only-with-no-real-backend-tracking",
+      "title": "Add a 'Track My Order' button/option on the OrderConfirmationPage. When tapped, it should display a simulated order tracking UI showing the current order status progressing through stages: Order Placed → Preparing → Out for Delivery → Delivered. Use a visual stepper or timeline to indicate the current stage. This is UI-only with no real backend tracking.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -138,6 +154,12 @@
     {
       "id": "AR-4",
       "summary": "Change app color theme to yellow",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Show congratulations animation/visual on order placement and add a 'Track My Order' option after checkout",
       "reqIds": [],
       "status": "pending"
     }

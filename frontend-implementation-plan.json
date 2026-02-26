@@ -1,24 +1,58 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add search bar to the food menu",
+  "title": "Order Placement Congratulations Animation & Track My Order Option",
   "requirements": [
     {
-      "id": "REQ-13",
-      "summary": "Add a real-time search bar to MenuPage that filters food items by name, working in tandem with category tabs",
+      "id": "REQ-14",
+      "summary": "Display a full-screen congratulations animation on OrderConfirmationPage that auto-dismisses within 2–3 seconds after order placement",
       "acceptanceCriteria": [
-        "A search input field is visible on the MenuPage above or below the category filter tabs.",
-        "Typing any text filters food cards in real time to only show items whose name contains the typed string (case-insensitive).",
-        "Clearing the search field restores all items for the currently active category tab.",
-        "The search and category filter work together: searching while a category tab is active filters only within that category.",
-        "Search bar is styled consistently with the existing yellow theme (brand-primary colors, rounded input, matching typography).",
-        "Search bar is fully responsive on mobile and desktop."
+        "A congratulations animation triggers immediately when the OrderConfirmationPage mounts after a successful order placement.",
+        "The animation is visually prominent (e.g., confetti, animated checkmark, stars, or emoji burst).",
+        "The animation plays quickly and auto-dismisses or fades out within 2–3 seconds.",
+        "After the animation, the order confirmation details (order ID, items, total, etc.) are fully visible.",
+        "The animation does not block or permanently obscure the confirmation content."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/pages/MenuPage.tsx",
+          "path": "frontend/src/components/CongratulationsAnimation.tsx",
+          "operation": "create",
+          "description": "Create a new component that renders a full-screen overlay with a celebratory animation (confetti burst or checkmark pop). The component should accept a show prop to control visibility, use CSS animations or a library like canvas-confetti for visual effects, and automatically trigger a fade-out after 2–3 seconds using useEffect. The overlay should be positioned fixed with high z-index to appear above all content, then fade to transparent and unmount."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
           "operation": "modify",
-          "description": "Add a search input field above or below the CategoryTabs component. Introduce local state (searchQuery) to track the typed text. Filter the displayed food items by combining the active category filter with a case-insensitive substring match on item names. Ensure the search input is styled using brand-primary (yellow) theme colors, rounded borders, and consistent typography. Make the input fully responsive on mobile and desktop. Clear the search input when the user deletes all text, restoring the full category list."
+          "description": "Import and integrate the CongratulationsAnimation component into the OrderConfirmationPage. Add state to control the animation visibility (initially true on mount). Use useEffect to set a timer that hides the animation after 2–3 seconds. Render the animation component above the existing order confirmation content so it overlays the page on mount, then reveals the order details beneath once dismissed."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add custom CSS animation keyframes for the congratulations overlay fade-in and fade-out effects, such as @keyframes fadeIn and @keyframes fadeOut with opacity transitions. Optionally add utility classes for confetti particle animations or celebratory visual effects if not using a third-party library."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add a 'Track My Order' button on OrderConfirmationPage that displays a simulated order tracking UI with stages: Order Placed → Preparing → Out for Delivery → Delivered",
+      "acceptanceCriteria": [
+        "A 'Track My Order' button is visible on the OrderConfirmationPage after the congratulations animation.",
+        "Clicking the button opens a tracking view (inline section, modal, or new page) showing order status stages.",
+        "The stages displayed are: Order Placed, Preparing, Out for Delivery, Delivered.",
+        "A visual stepper or progress timeline highlights the current stage.",
+        "The tracking status is simulated (UI-only) — no real backend integration required.",
+        "The current stage auto-advances over time (e.g., every few seconds) or starts at 'Order Placed' by default.",
+        "Users can navigate back to the menu or order history from the tracking view."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OrderTracker.tsx",
+          "operation": "create",
+          "description": "Create a new component that displays a visual stepper or progress timeline showing the four order stages: Order Placed, Preparing, Out for Delivery, Delivered. Use state to track the current stage index and a useEffect timer to auto-advance the stage every few seconds (e.g., every 5 seconds). Style the stepper with highlighted/active stage indicators (e.g., colored dots, lines, or checkmarks) and gray out incomplete stages. Include a close or back button to dismiss the tracker."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Add a 'Track My Order' button to the OrderConfirmationPage UI, positioned below the order summary details. Add state to control whether the OrderTracker component is visible. When the button is clicked, toggle the state to show the OrderTracker component inline or as a modal overlay. Ensure the button is visible after the congratulations animation has dismissed."
         }
       ]
     }

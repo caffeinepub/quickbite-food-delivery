@@ -1,41 +1,62 @@
 {
   "kind": "build_request",
-  "title": "Add search bar to the food menu",
+  "title": "Order Placement Congratulations Animation & Track My Order Option",
   "projectName": "QuickBite",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-13",
-      "text": "Add a visible search bar to the menu page (MenuPage.tsx) that allows users to filter food items by name in real time. The search input should appear prominently above or below the category tabs, and typing in it should instantly filter the displayed food cards to only show items whose names contain the typed text (case-insensitive). Clearing the search input should restore the full list for the currently selected category.",
+      "id": "REQ-14",
+      "text": "On the OrderConfirmationPage, display a full-screen or overlay congratulations animation immediately after an order is placed. The animation should be eye-catching and fast (e.g., confetti burst, checkmark pop, or celebratory emoji shower) and auto-dismiss or fade out within 2–3 seconds, revealing the order confirmation details beneath.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-latest"
+          "msg-6"
         ],
         "quotes": [
-          "isee aap ki form m doo abb"
+          "when customer place the order a congrattulation vissual come fast"
         ]
       },
       "acceptanceCriteria": [
-        "A search input field is visible on the MenuPage above or below the category filter tabs.",
-        "Typing any text filters food cards in real time to only show items whose name contains the typed string (case-insensitive).",
-        "Clearing the search field restores all items for the currently active category tab.",
-        "The search and category filter work together: searching while a category tab is active filters only within that category.",
-        "Search bar is styled consistently with the existing yellow theme (brand-primary colors, rounded input, matching typography).",
-        "Search bar is fully responsive on mobile and desktop."
+        "A congratulations animation triggers immediately when the OrderConfirmationPage mounts after a successful order placement.",
+        "The animation is visually prominent (e.g., confetti, animated checkmark, stars, or emoji burst).",
+        "The animation plays quickly and auto-dismisses or fades out within 2–3 seconds.",
+        "After the animation, the order confirmation details (order ID, items, total, etc.) are fully visible.",
+        "The animation does not block or permanently obscure the confirmation content."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add a 'Track My Order' button/option on the OrderConfirmationPage. When tapped, it should display a simulated order tracking UI showing the current order status progressing through stages: Order Placed → Preparing → Out for Delivery → Delivered. Use a visual stepper or timeline to indicate the current stage. This is UI-only with no real backend tracking.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "track my order option add kro"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Track My Order' button is visible on the OrderConfirmationPage after the congratulations animation.",
+        "Clicking the button opens a tracking view (inline section, modal, or new page) showing order status stages.",
+        "The stages displayed are: Order Placed, Preparing, Out for Delivery, Delivered.",
+        "A visual stepper or progress timeline highlights the current stage.",
+        "The tracking status is simulated (UI-only) — no real backend integration required.",
+        "The current stage auto-advances over time (e.g., every few seconds) or starts at 'Order Placed' by default.",
+        "Users can navigate back to the menu or order history from the tracking view."
       ]
     }
   ],
   "constraints": [
     "Do not modify any files listed in frontend.immutablePaths.",
-    "Maintain the existing yellow color theme and overall layout.",
-    "No backend changes required; search is purely client-side."
+    "Tracking is UI-only — no backend changes required.",
+    "Congratulations animation must not permanently obscure order confirmation details."
   ],
   "nonGoals": [
-    "Server-side or backend search indexing.",
-    "Search across order history or other pages.",
-    "Fuzzy/phonetic matching — plain substring match is sufficient.",
-    "Adding a new page or route for search results."
+    "Real-time order tracking via backend or external APIs.",
+    "Push notifications for order status updates.",
+    "Changes to the checkout flow or payment logic.",
+    "Modifications to cart, menu, or loyalty systems."
   ],
   "imageRequirements": {
     "required": [],
